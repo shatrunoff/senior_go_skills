@@ -1,0 +1,16 @@
+package array
+
+// LeetCode 1: Two Sum
+// Найти два числа, дающих в сумме target
+// Time: O(n), Space: O(n)
+
+func twoSum(nums []int, target int) []int {
+	seen := make(map[int]int, len(nums))
+	for i, n := range nums {
+		if j, ok := seen[target-n]; ok {
+			return []int{j, i}
+		}
+		seen[n] = i
+	}
+	return nil
+}
